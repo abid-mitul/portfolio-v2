@@ -49,3 +49,26 @@ export function button(b) {
   const style = b.style === 'outline' ? 'pf-btn pf-btn-outline' : 'pf-btn';
   return `<a class="${style}" href="${esc(url)}"${ext}>${icon(b.icon)}<span>${esc(b.label)}</span></a>`;
 }
+
+// Social link → usable href (email address → mailto:, phone number → WhatsApp/tel)
+export function socialHref(item) {
+  const raw = String(item.url ?? '').trim();
+  if (!raw) return '';
+  const name = String(item.name || '').toLowerCase();
+  const icon = String(item.icon || '').toLowerCase();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return 'mailto:' + raw;
+  const digits = raw.replace(/[^\d]/g, '');
+  if (/^[+\d\s()-]{6,}$/.test(raw)) {
+    if (name.includes('whatsapp') || icon.includes('whatsapp')) return 'https://wa.me/' + digits;
+    return 'tel:+' + digits;
+  }
+  return safeUrl(raw);
+}
+
+// Load a CSS file that sits next to a section/part module (once)
+export function loadCss(href) {
+  if (document.querySelector(`link[data-pf-css="${href}"]`)) return;
+  const l = document.createElement('link');
+  l.rel = 'stylesheet'; l.href = href; l.dataset.pfCss = href;
+  document.head.appendChild(l);
+}
