@@ -1,0 +1,121 @@
+/* ─────────────────────────────────────────────────────────────
+   theme.css — base look (Sample C: cream + green).
+   Every color/font below is a default; the admin Settings page
+   overrides them at load time through CSS variables.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #fbf8f2;
+  --surface: #ffffff;
+  --soft: #f3ecdf;
+  --primary: #2f6b4f;
+  --primary-dark: #23402f;
+  --accent: #c98b3c;
+  --text: #2d3b2d;
+  --muted: #5a5a4a;
+  --border: #ece4d4;
+  --radius: 14px;
+  --base-size: 16px;
+  --font-heading: "Lora", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --nav-h: 66px;
+  --max-w: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 12px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--base-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--primary-dark); line-height: 1.25; margin: 0 0 .5em; font-weight: 600; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1em; }
+a { color: var(--primary); }
+img { max-width: 100%; display: block; }
+code { background: var(--soft); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+
+.pf-container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 22px; }
+.pf-small { font-size: .85rem; color: var(--muted); }
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.pf-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: calc(var(--radius) * .7);
+  background: var(--primary); color: #fff; border: 1.5px solid var(--primary);
+  text-decoration: none; font-weight: 500; font-size: .95rem;
+  transition: background .2s, transform .15s, color .2s;
+}
+.pf-btn:hover { background: var(--primary-dark); border-color: var(--primary-dark); transform: translateY(-1px); }
+.pf-btn-outline { background: transparent; color: var(--accent); border-color: var(--accent); }
+.pf-btn-outline:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.pf-btn-sm { padding: 7px 14px; font-size: .88rem; }
+.pf-btn .ti { font-size: 1.1em; }
+
+/* ── Navigation ──────────────────────────────────────────── */
+.pf-nav {
+  position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s;
+}
+.pf-nav.scrolled { border-bottom-color: var(--border); box-shadow: 0 4px 18px rgba(0,0,0,.04); }
+.pf-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.pf-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; color: var(--primary); }
+.pf-logo { height: 38px; width: auto; }
+.pf-links { display: flex; align-items: center; gap: 4px; }
+.pf-links > a { padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .95rem; transition: background .2s, color .2s; }
+.pf-links > a:hover { background: var(--soft); color: var(--primary); }
+.pf-links > a.active { color: var(--primary); background: var(--soft); font-weight: 500; }
+.pf-nav-cta { margin-left: 8px; }
+.pf-burger { display: none; background: none; border: 0; font-size: 1.6rem; color: var(--primary); cursor: pointer; padding: 6px; }
+
+@media (max-width: 820px) {
+  .pf-burger { display: block; }
+  .pf-links {
+    position: absolute; top: var(--nav-h); left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px 16px 16px; display: none; box-shadow: 0 12px 24px rgba(0,0,0,.06);
+  }
+  .pf-links.open { display: flex; }
+  .pf-links > a { padding: 12px; }
+  .pf-nav-cta { margin: 8px 0 0; }
+  .pf-nav-cta .pf-btn { width: 100%; justify-content: center; }
+}
+
+/* ── Sections ────────────────────────────────────────────── */
+.pf-section { padding: 72px 0; }
+.pf-section:nth-of-type(even) { background: var(--soft); }
+.pf-section-head { text-align: center; margin-bottom: 36px; }
+.pf-section-icon { display: inline-flex; width: 48px; height: 48px; border-radius: 50%; align-items: center; justify-content: center; background: var(--surface); color: var(--primary); font-size: 1.5rem; margin-bottom: 12px; border: 1px solid var(--border); }
+.pf-section-sub { color: var(--muted); margin: 0; }
+.pf-coming {
+  text-align: center; color: var(--muted); padding: 34px; border: 1.5px dashed var(--border);
+  border-radius: var(--radius); background: var(--surface); font-style: italic;
+}
+
+.pf-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+
+/* ── Loading / setup ─────────────────────────────────────── */
+.pf-loading { min-height: 60vh; display: flex; align-items: center; justify-content: center; }
+.pf-spinner { width: 38px; height: 38px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: pfspin .8s linear infinite; }
+@keyframes pfspin { to { transform: rotate(360deg); } }
+.pf-setup { text-align: center; padding: 120px 22px; }
+
+/* ── Footer ──────────────────────────────────────────────── */
+.pf-footer { background: var(--primary-dark); color: #e9efe9; padding: 22px 0; font-size: .9rem; }
+.pf-footer a { color: #fff; font-weight: 500; }
+.pf-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.pf-meta { display: flex; align-items: center; gap: 14px; }
+.pf-counter { display: inline-flex; align-items: center; gap: 6px; }
+.pf-version { padding: 2px 9px; border-radius: 20px; background: rgba(255,255,255,.12); font-size: .8rem; }
+@media (max-width: 700px) {
+  .pf-footer-inner { flex-direction: column; text-align: center; }
+}
